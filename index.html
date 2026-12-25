@@ -29,7 +29,7 @@
   <div class="hero-wash"></div><div class="hero-content">
     <p class="eyebrow">A CELEBRATION OF LOVE</p><div class="ornament">✦　❦　✦</div>
     <p class="scriptline">Together with our families</p>
-    <h1>Selva <em>&</em><br>Vishaka</h1>
+    <h1 tabindex="-1">Selva <em>&</em><br>Vishaka</h1>
     <p class="hero-sub">invite you to witness the beginning of our forever</p>
     <div class="hero-date"><span>WEDNESDAY</span><b>20</b><span>JANUARY · 2027</span></div>
     <a class="gold-btn" href="#details">Explore the invitation <span>↓</span></a>
@@ -44,11 +44,25 @@
 -->
 </main>
 <footer><div class="ornament">✦　❦　✦</div><h2>With love,</h2><p>Selvaprakash & Vishaka Priyadharshini</p><small>20 · 01 · 2027　|　MANAPPARAI</small><p class="footer-note">Made with love for our special day.</p></footer>
-<div class="envelope-screen" id="envelopeScreen"><div class="envelope-copy"><p class="eyebrow">YOU ARE CORDIALLY INVITED</p><div class="seal">S <span>&</span> V</div><h2>A little note<br>for someone special</h2><p>Tap to open our wedding invitation</p><button id="openInvite" class="gold-btn">Open invitation ✦</button></div><div class="envelope-art"><div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-front"></div></div></div>
+<div class="envelope-screen" id="envelopeScreen" role="dialog" aria-modal="true" aria-labelledby="envelopeTitle">
+  <div class="envelope-copy">
+    <p class="eyebrow">YOU ARE CORDIALLY INVITED</p>
+    <div class="seal">S <span>&</span> V</div>
+    <h2 id="envelopeTitle">A little note<br>for someone special</h2>
+    <p>Tap to open our wedding invitation</p>
+    <button id="openInvite" class="gold-btn">Open invitation ✦</button>
+  </div>
+  <div class="envelope-art" aria-hidden="true">
+    <div class="envelope-back"></div>
+    <div class="envelope-letter"><span>With love</span><i>✦</i></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-front"></div>
+  </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script src="config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script type="module">
   import { inject } from 'https://cdn.jsdelivr.net/npm/@vercel/analytics@1/dist/index.mjs';
   inject();

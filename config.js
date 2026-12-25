@@ -30,18 +30,39 @@ window.WEDDING_CONFIG = {
     .detail-card, .rsvp-form, .wish-form, .photo-grid { width: min(100%, 100%); }
     .additional-event { margin-top: 26px; padding-top: 8px; }
     .additional-event h3 { margin: 10px 0; }
-    .envelope-screen { min-height: 100svh; height: auto; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(12px, 3vh, 30px); padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)); transition: opacity 1.25s cubic-bezier(.22, 1, .36, 1), visibility 1.25s cubic-bezier(.22, 1, .36, 1); }
+    html.invitation-locked, body.invitation-locked { overflow: hidden; }
+    .envelope-screen { min-height: 100svh; height: auto; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(12px, 3vh, 30px); padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)); transition: opacity .95s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .95s; }
+    .envelope-screen.opened { transition: opacity .95s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .95s; }
+    body.invitation-locked .hero-content { opacity: 0; transform: translateY(20px); }
+    .hero-content { transition: opacity 1s cubic-bezier(.22, 1, .36, 1), transform 1.1s cubic-bezier(.22, 1, .36, 1); }
     .envelope-copy { position: relative; z-index: 3; inset: auto; width: min(100%, 560px); padding: 12px 8px; transition: opacity .7s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
     .envelope-copy h2 { font-size: clamp(32px, 8vw, 42px); line-height: 1.05; }
     .seal { display: flex; align-items: center; justify-content: center; gap: 3px; flex: 0 0 64px; width: 64px; height: 64px; margin: 18px auto; padding: 0; line-height: 1; text-align: center; border-radius: 50%; }
     .seal span { display: inline-block; line-height: 1; }
-    .envelope-art { position: relative; inset: auto; top: auto; transform: none; flex: 0 0 auto; width: min(520px, 86vw); height: clamp(120px, 25vh, 210px); margin: 0 auto; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-    .envelope-flap { transition: transform 1.15s cubic-bezier(.22, 1, .36, 1); }
-    .envelope-screen.opening .envelope-copy { opacity: 0; transform: translateY(-14px); }
-    .envelope-screen.opening .envelope-art { transform: scale(1.035); }
+    .envelope-art { position: relative; inset: auto; top: auto; transform: none; flex: 0 0 auto; width: min(520px, 86vw); height: clamp(120px, 25vh, 210px); margin: 0 auto; perspective: 1200px; }
+    .envelope-back { z-index: 0; }
+    .envelope-letter { position: absolute; z-index: 1; left: 8%; bottom: 7%; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 84%; height: 80%; overflow: hidden; border: 1px solid #e8ddcb; background: #fffaf2; box-shadow: 0 5px 18px #6b50301c; color: #96785a; opacity: 0; transform: translateY(54%) scale(.94); transition: transform 1.35s cubic-bezier(.16, 1, .3, 1) .18s, opacity .35s ease .18s; }
+    .letter-preview { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2vh, 20px); width: min(100% - 40px, 600px); text-align: center; opacity: 0; transform: translateY(12px); transition: opacity .55s ease .25s, transform .7s cubic-bezier(.22, 1, .36, 1) .25s; }
+    .letter-preview p { margin: 0; font: 600 10px "DM Sans", sans-serif; letter-spacing: 3px; color: #a47b4e; }
+    .letter-preview h3 { margin: 0; color: #594333; font: 500 clamp(20px, 6vw, 52px)/1 "Cormorant Garamond", serif; }
+    .letter-preview h3 em { color: #b38a58; font-weight: 400; }
+    .letter-preview span { color: #876d57; font: italic clamp(14px, 3vw, 22px) "Cormorant Garamond", serif; }
+    .letter-preview i { color: #b78d59; font-size: 17px; font-style: normal; }
+    .envelope-letter.invitation-letter-expanded { position: fixed; z-index: 60; bottom: auto; overflow: hidden; border-color: transparent; background: radial-gradient(ellipse at center, #fbf7ef 0%, #e9ddcc 100%); box-shadow: none; opacity: 1; transform: none; transition: opacity 1.1s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+    .envelope-letter.invitation-letter-expanded .letter-preview { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+    .envelope-letter.invitation-letter-expanded.leaving { opacity: 0; }
+    .envelope-front { z-index: 2; }
+    .envelope-flap { z-index: 3; transform-origin: top center; transform-style: preserve-3d; backface-visibility: hidden; transition: transform 1.15s cubic-bezier(.22, 1, .36, 1); }
+    .envelope-screen.opening .envelope-copy { opacity: 0; transform: translateY(-18px) scale(.985); transition-delay: .15s; }
+    .envelope-screen.opening .envelope-letter { opacity: 1; transform: translateY(-48%) scale(1); }
+    .envelope-screen.opening .letter-preview { opacity: .8; transform: translateY(0); }
     .envelope-screen.opening .envelope-flap { transform: rotateX(180deg); }
+    .envelope-screen.opening .envelope-art { animation: envelope-lift 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+    .envelope-screen.opening #openInvite { pointer-events: none; }
     .envelope-screen.opened { opacity: 0; visibility: hidden; pointer-events: none; }
     .envelope-screen.opened .envelope-art { visibility: hidden; }
+    .gold-btn:focus-visible { outline: 2px solid #b78d59; outline-offset: 4px; }
+    @keyframes envelope-lift { 45% { transform: translateY(-8px) scale(1.025); } 100% { transform: translateY(0) scale(1); } }
     .rsvp-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 700px) {
@@ -75,12 +96,16 @@ window.WEDDING_CONFIG = {
       .section { padding-right: 14px; padding-left: 14px; }
       .detail-card { padding: 30px 16px; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; animation-delay: 0ms !important; transition-delay: 0ms !important; } }
   `;
   const style = document.createElement('style');
   style.dataset.invitationResponsive = 'true';
   style.textContent = styles;
   document.head.appendChild(style);
+  document.documentElement.classList.add('invitation-locked');
+  document.body.classList.add('invitation-locked');
+  document.querySelectorAll('header.topbar, main, footer').forEach(section => { section.inert = true; });
+  window.scrollTo(0, 0);
 
   const applyInvitationContent = () => {
     const heroNames = document.querySelector('.hero h1');

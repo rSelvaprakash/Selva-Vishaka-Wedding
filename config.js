@@ -32,6 +32,8 @@ window.WEDDING_CONFIG = {
     .venue-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: clamp(24px, 5vw, 56px); max-width: 1000px; margin: 38px auto 0; text-align: left; }
     .venue-map { min-height: 360px; overflow: hidden; border: 1px solid #d9c6a9; background: #eee3d4; }
     .venue-map iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
+    .venue-link { display: inline-flex; align-items: center; gap: 7px; color: #805b3b; font-size: 13px; font-weight: 600; }
+    .venue-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
     .venue-notes { align-self: center; }
     .venue-notes h3 { margin: 10px 0; color: #4f3928; font: 600 27px "Cormorant Garamond", serif; }
     .venue-notes p { color: #68523f; font-size: 14px; line-height: 1.8; }

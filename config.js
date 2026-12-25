@@ -110,8 +110,8 @@ window.WEDDING_CONFIG = {
   let musicStarted = false;
   if (musicButton) {
     const label = musicButton.querySelector('span:last-child');
-    if (label) label.textContent = 'Music on';
-    musicButton.setAttribute('aria-label', 'Music is enabled; click to toggle');
+    if (label) label.textContent = 'Music off';
+    musicButton.setAttribute('aria-label', 'Turn music on');
     musicButton.addEventListener('click', () => {
       window.setTimeout(() => {
         const isOn = /music\s*on/i.test(musicButton.textContent);
@@ -130,24 +130,4 @@ window.WEDDING_CONFIG = {
     });
   }
 
-  // Ease the soundtrack from a quiet introduction to a comfortable medium, then fuller volume.
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (AudioContextClass?.prototype && !AudioContextClass.prototype.__invitationGainRamp) {
-    const createGain = AudioContextClass.prototype.createGain;
-    AudioContextClass.prototype.createGain = function () {
-      const node = createGain.call(this);
-      window.setTimeout(() => {
-        try {
-          const gain = node.gain;
-          const now = this.currentTime;
-          gain.cancelScheduledValues(now);
-          gain.setValueAtTime(0.012, now);
-          gain.linearRampToValueAtTime(0.035, now + 4);
-          gain.linearRampToValueAtTime(0.06, now + 10);
-        } catch (_) { /* Preserve native playback if audio automation is unavailable. */ }
-      }, 0);
-      return node;
-    };
-    AudioContextClass.prototype.__invitationGainRamp = true;
-  }
 })();

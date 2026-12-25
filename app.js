@@ -6,10 +6,22 @@ if(configured()&&window.supabase?.createClient) db=window.supabase.createClient(
 const weddingDate=new Date('2027-01-20T09:15:00+05:30');
 function tick(){let ms=Math.max(0,weddingDate-Date.now()),d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;$('#countdown').innerHTML=`<div><b>${d}</b><span>DAYS</span></div><i>:</i><div><b>${h}</b><span>HOURS</span></div><i>:</i><div><b>${m}</b><span>MINUTES</span></div><i>:</i><div><b>${s}</b><span>SECONDS</span></div>`}tick();setInterval(tick,1000);
 $('#openInvite').addEventListener('click',()=>{const e=$('#envelopeScreen');e.classList.add('opening');setTimeout(()=>e.classList.add('opened'),850)});
-let audioCtx=null,musicOn=false,scheduledNodes=[];
-function stopMusic(){scheduledNodes.forEach(node=>{try{node.stop()}catch(e){}});scheduledNodes=[];if(audioCtx&&typeof audioCtx.suspend==='function')audioCtx.suspend();musicOn=false;$('#musicBtn').innerHTML='♪ <span>Music off</span>'}
-function music(start){if(!start){stopMusic();return}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();scheduledNodes=[];[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.42;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.4);scheduledNodes.push(o)});musicOn=true;$('#musicBtn').innerHTML='■ <span>Stop chime</span>'}catch(e){stopMusic()}}
-$('#musicBtn').addEventListener('click',()=>music(!musicOn));
+const musicButton=$('#musicBtn');
+const backgroundMusic=new Audio('./24_movie_instrumental.mp3');
+backgroundMusic.loop=true;
+let musicOn=false,playbackAttempt=0;
+function setMusicState(on,label=on?'Music on':'Music off'){musicOn=on;musicButton.innerHTML=`${on?'■':'♪'} <span>${label}</span>`;musicButton.setAttribute('aria-label',on?'Turn music off':'Turn music on')}
+function music(start){
+  const attempt=++playbackAttempt;
+  if(!start){backgroundMusic.pause();backgroundMusic.currentTime=0;setMusicState(false);return}
+  setMusicState(true);
+  backgroundMusic.play().catch(error=>{
+    if(attempt!==playbackAttempt)return;
+    setMusicState(false,'Music unavailable');
+    console.error('Unable to play wedding music',error);
+  });
+}
+musicButton.addEventListener('click',()=>music(!musicOn));
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))}
 function makeId(){if(window.crypto&&typeof window.crypto.randomUUID==='function')return 'SV-'+window.crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase();const bytes=new Uint8Array(5);if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return 'SV-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
 function sheetSend(kind,payload){if(!cfg.GOOGLE_APPS_SCRIPT_URL||cfg.GOOGLE_APPS_SCRIPT_URL.includes('PASTE_'))return;try{const frame=document.createElement('iframe');frame.name='sheet_sink_'+Date.now();frame.hidden=true;document.body.appendChild(frame);const form=document.createElement('form');form.method='POST';form.action=cfg.GOOGLE_APPS_SCRIPT_URL;form.target=frame.name;form.style.display='none';const input=document.createElement('input');input.name='payload';input.value=JSON.stringify({kind,...payload});form.appendChild(input);document.body.appendChild(form);form.submit();setTimeout(()=>{form.remove();frame.remove()},1000)}catch(e){console.warn('Google Sheets sync failed',e)}}

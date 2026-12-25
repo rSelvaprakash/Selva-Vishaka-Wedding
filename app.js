@@ -5,6 +5,14 @@ let db=null;
 if(configured()&&window.supabase?.createClient) db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const weddingDate=new Date('2027-01-20T09:15:00+05:30');
 function tick(){let ms=Math.max(0,weddingDate-Date.now()),d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;$('#countdown').innerHTML=`<div><b>${d}</b><span>DAYS</span></div><i>:</i><div><b>${h}</b><span>HOURS</span></div><i>:</i><div><b>${m}</b><span>MINUTES</span></div><i>:</i><div><b>${s}</b><span>SECONDS</span></div>`}tick();setInterval(tick,1000);
+const whatsappShare=$('#whatsappShare');
+if(whatsappShare){
+  const invitationUrl=new URL(window.location.href);
+  invitationUrl.hash='';
+  invitationUrl.search='';
+  const shareText=`You're invited to Selva & Vishaka's wedding on 20 January 2027 at Akilandeshwari Thirumana Mahal A/C, Manapparai. ${invitationUrl.href}`;
+  whatsappShare.href=`https://wa.me/?text=${encodeURIComponent(shareText)}`;
+}
 const envelopeScreen=$('#envelopeScreen');
 const envelopeArt=envelopeScreen.querySelector('.envelope-art');
 const envelopeLetter=envelopeScreen.querySelector('.envelope-letter');

@@ -28,6 +28,17 @@ window.WEDDING_CONFIG = {
     .couple-names { flex-wrap: wrap; }
     .couple-names > div:not(.amp) { min-width: 0; }
     .detail-card, .rsvp-form, .wish-form, .photo-grid { width: min(100%, 100%); }
+    .venue-section { background: #f9f5ee; }
+    .venue-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: clamp(24px, 5vw, 56px); max-width: 1000px; margin: 38px auto 0; text-align: left; }
+    .venue-map { min-height: 360px; overflow: hidden; border: 1px solid #d9c6a9; background: #eee3d4; }
+    .venue-map iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
+    .venue-notes { align-self: center; }
+    .venue-notes h3 { margin: 10px 0; color: #4f3928; font: 600 27px "Cormorant Garamond", serif; }
+    .venue-notes p { color: #68523f; font-size: 14px; line-height: 1.8; }
+    .venue-logistics { margin-top: 30px; padding-top: 18px; border-top: 1px solid #d9c6a9; }
+    .whatsapp-share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 14px 22px; background: #218c58; color: #fff; font: 500 11px "DM Sans", sans-serif; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
+    .whatsapp-share-btn:hover { background: #176f45; transform: translateY(-2px); }
+    .whatsapp-share-btn:focus-visible { outline: 2px solid #218c58; outline-offset: 4px; }
     .additional-event { margin-top: 26px; padding-top: 8px; }
     .additional-event h3 { margin: 10px 0; }
     html.invitation-locked, body.invitation-locked { overflow: hidden; }
@@ -84,6 +95,8 @@ window.WEDDING_CONFIG = {
       .rsvp-form { grid-template-columns: minmax(0, 1fr); }
       .rsvp-form .full { grid-column: auto; }
       .section { padding: 68px 18px; }
+      .venue-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .venue-map, .venue-map iframe { min-height: 300px; }
       .envelope-art { width: min(420px, 84vw); }
     }
     @media (max-width: 380px) {

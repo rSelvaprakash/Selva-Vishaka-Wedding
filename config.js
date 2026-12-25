@@ -8,6 +8,7 @@ window.WEDDING_CONFIG = {
 /* Responsive alignment and music startup for the public invitation. */
 (() => {
   const styles = `
+    .couple-names strong .degree { display: inline; margin-left: 8px; font: 600 11px "DM Sans", sans-serif; letter-spacing: .5px; color: #8d6845; white-space: nowrap; }
     *, *::before, *::after { box-sizing: border-box; }
     html { overflow-x: hidden; scroll-padding-top: 76px; }
     body { min-width: 320px; overflow-x: hidden; }
@@ -84,10 +85,18 @@ window.WEDDING_CONFIG = {
   const applyInvitationContent = () => {
     const heroNames = document.querySelector('.hero h1');
     if (heroNames) {
-      heroNames.innerHTML = '<span class="name-line">Selva Prakash</span><span class="name-line name-amp">&amp;</span><span class="name-line">Vishaka Priyadharshini</span>';
+      heroNames.innerHTML = '<span class="name-line">Selva</span><span class="name-line name-amp">&amp;</span><span class="name-line">Vishaka</span>';
     }
     const groomName = document.querySelector('#story .couple-names > div:not(.amp) strong');
-    if (groomName) groomName.textContent = 'Selva Prakash';
+    if (groomName) groomName.innerHTML = 'R. Selva Prakash <span class="degree">MCA</span>';
+    const groomDetails = document.querySelectorAll('#story .couple-names > div:not(.amp) span:not(.degree)');
+    if (groomDetails[0]) groomDetails[0].textContent = 'Team Lead';
+    if (groomDetails[1]) groomDetails[1].textContent = 'Sandy Berhad, Malaysia';
+    const brideName = document.querySelector('#story .couple-names > div:last-child strong');
+    if (brideName) brideName.innerHTML = 'R. Vishaka Priyadharshini <span class="degree">MSc CS</span>';
+    const brideDetails = document.querySelectorAll('#story .couple-names > div:last-child span:not(.degree)');
+    if (brideDetails[0]) brideDetails[0].textContent = 'Software Engineer';
+    if (brideDetails[1]) brideDetails[1].textContent = 'Tata Consultancy Services, Chennai';
     const footerNames = document.querySelector('footer > p:first-of-type');
     if (footerNames) footerNames.textContent = 'Selva Prakash & Vishaka Priyadharshini';
     document.title = 'Selva Prakash & Vishaka Priyadharshini — Wedding Invitation';

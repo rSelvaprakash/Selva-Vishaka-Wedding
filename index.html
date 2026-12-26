@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=2000&amp;q=82">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,6 +62,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="Selva and Vishaka, home"><span>S</span><i>&</i><span>V</span></a>
+  <button class="music-toggle" id="musicBtn" type="button" aria-label="Turn music on" aria-pressed="false"><span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Music off</span></button>
   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation"><span></span><span></span></button>
   <nav class="site-nav" id="siteNav" aria-label="Main navigation">
     <a href="#story">Our story</a><a href="#celebration">Celebration</a><a href="#venue">The venue</a>
@@ -150,7 +151,24 @@
   <a class="share-link" id="whatsappShare" href="https://wa.me/" target="_blank" rel="noopener">Share our invitation on WhatsApp <span>↗</span></a>
   <small>MADE WITH LOVE · 2027</small>
 </footer>
-<script src="app.js?v=4" defer></script>
+
+<div class="envelope-screen" id="envelopeScreen" role="dialog" aria-modal="true" aria-labelledby="envelopeTitle">
+  <div class="envelope-copy">
+    <p class="eyebrow">YOU ARE CORDIALLY INVITED</p>
+    <div class="envelope-seal">S <span>&</span> V</div>
+    <h2 id="envelopeTitle">A little note<br>for someone special</h2>
+    <p>Tap to open our wedding invitation</p>
+    <button id="openInvite" class="open-invite-btn" type="button">Open invitation <span>✦</span></button>
+  </div>
+  <div class="envelope-art" aria-hidden="true">
+    <div class="envelope-back"></div>
+    <div class="envelope-letter"><div class="letter-preview">
+      <p>A CELEBRATION OF LOVE</p><h3>Selva <em>&amp;</em> Vishaka</h3><span>20 January 2027</span><i>✦</i>
+    </div></div>
+    <div class="envelope-flap"></div><div class="envelope-front"></div>
+  </div>
+</div>
+<script src="app.js?v=5" defer></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>

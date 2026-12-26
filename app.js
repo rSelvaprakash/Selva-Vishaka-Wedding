@@ -32,6 +32,105 @@
     share.href = "https://wa.me/?text=" + encodeURIComponent(message);
   }
 
+
+  // The envelope is the first screen; the invitation itself remains available underneath it.
+  const envelopeScreen = document.getElementById("envelopeScreen");
+  const envelopeArt = envelopeScreen?.querySelector(".envelope-art");
+  const envelopeLetter = envelopeScreen?.querySelector(".envelope-letter");
+  const openInvite = document.getElementById("openInvite");
+  const invitationHeading = document.getElementById("heroTitle");
+  let invitationOpening = false;
+  if (envelopeScreen && envelopeArt && envelopeLetter && openInvite) {
+    document.body.classList.add("invitation-locked");
+    document.querySelectorAll(".site-header, main, footer").forEach(section => { section.inert = true; });
+    openInvite.focus({ preventScroll: true });
+    function revealInvitation() {
+      document.body.classList.remove("invitation-locked");
+      document.querySelectorAll(".site-header, main, footer").forEach(section => { section.inert = false; });
+      envelopeScreen.setAttribute("aria-hidden", "true");
+      envelopeScreen.inert = true;
+      envelopeScreen.classList.add("opened");
+      invitationHeading?.focus({ preventScroll: true });
+    }
+    function expandInvitationLetter() {
+      const rect = envelopeLetter.getBoundingClientRect();
+      envelopeLetter.remove();
+      Object.assign(envelopeLetter.style, {
+        position: "fixed", left: rect.left + "px", top: rect.top + "px",
+        bottom: "auto", width: rect.width + "px", height: rect.height + "px",
+        transform: "none"
+      });
+      envelopeLetter.classList.add("invitation-letter-expanded");
+      envelopeLetter.setAttribute("aria-hidden", "true");
+      document.body.append(envelopeLetter);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const expansion = envelopeLetter.animate([
+        { left: rect.left + "px", top: rect.top + "px", width: rect.width + "px", height: rect.height + "px" },
+        { left: "0px", top: "0px", width: window.innerWidth + "px", height: window.innerHeight + "px" }
+      ], { duration: reduced ? 1 : 1250, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
+      expansion.onfinish = () => {
+        Object.assign(envelopeLetter.style, { left: "0px", top: "0px", width: window.innerWidth + "px", height: window.innerHeight + "px" });
+        expansion.cancel();
+        envelopeLetter.classList.add("leaving");
+        envelopeLetter.addEventListener("transitionend", event => {
+          if (event.target === envelopeLetter && event.propertyName === "opacity") envelopeLetter.remove();
+        }, { once: true });
+        revealInvitation();
+      };
+    }
+    openInvite.addEventListener("click", () => {
+      if (invitationOpening) return;
+      invitationOpening = true;
+      openInvite.disabled = true;
+      openInvite.setAttribute("aria-busy", "true");
+      window.scrollTo(0, 0);
+      envelopeScreen.classList.add("opening");
+      const startExpansion = () => {
+        if (envelopeLetter.isConnected && envelopeLetter.parentElement === envelopeArt) expandInvitationLetter();
+      };
+      envelopeArt.addEventListener("animationend", event => {
+        if (event.target === envelopeArt && event.animationName === "envelope-lift") startExpansion();
+      }, { once: true });
+      window.setTimeout(startExpansion, 2050);
+    });
+    envelopeScreen.addEventListener("keydown", event => {
+      if (event.key === "Escape") event.preventDefault();
+    });
+  }
+
+  // Music starts only after an intentional tap, as required by mobile browser autoplay policies.
+  const musicButton = document.getElementById("musicBtn");
+  let backgroundMusic = null;
+  let musicOn = false;
+  if (musicButton) {
+    musicButton.addEventListener("click", async () => {
+      if (!backgroundMusic) {
+        backgroundMusic = new Audio("./24_movie_instrumental.mp3");
+        backgroundMusic.loop = true;
+        backgroundMusic.preload = "none";
+      }
+      if (musicOn) {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
+        musicOn = false;
+      } else {
+        try {
+          await backgroundMusic.play();
+          musicOn = true;
+        } catch (error) {
+          musicOn = false;
+          console.warn("Wedding music could not be played.", error);
+        }
+      }
+      musicButton.setAttribute("aria-pressed", String(musicOn));
+      musicButton.setAttribute("aria-label", musicOn ? "Turn music off" : "Turn music on");
+      const label = musicButton.querySelector(".music-label");
+      const icon = musicButton.querySelector(".music-icon");
+      if (label) label.textContent = musicOn ? "Music on" : "Music off";
+      if (icon) icon.textContent = musicOn ? "♫" : "♪";
+    });
+  }
+
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("siteNav");
   if (toggle && nav) {

@@ -105,37 +105,76 @@
     });
   }
 
-  // Music starts only after an intentional tap, as required by mobile browser autoplay policies.
+  // Try autoplay on arrival. If the browser blocks audible autoplay, retry inside
+  // the invitation-opening tap, which is a valid user gesture on mobile browsers.
   const musicButton = document.getElementById("musicBtn");
+  const openMusicInvite = document.getElementById("openInvite");
   let backgroundMusic = null;
   let musicOn = false;
+  let musicStartPromise = null;
+
+  function getBackgroundMusic() {
+    if (!backgroundMusic) {
+      backgroundMusic = new Audio("./24_movie_instrumental.mp3");
+      backgroundMusic.loop = true;
+      backgroundMusic.preload = "auto";
+      backgroundMusic.volume = 0.72;
+      backgroundMusic.addEventListener("ended", () => { musicOn = false; updateMusicButton(); });
+    }
+    return backgroundMusic;
+  }
+
+  function updateMusicButton(message) {
+    if (!musicButton) return;
+    musicButton.setAttribute("aria-pressed", String(musicOn));
+    musicButton.setAttribute("aria-label", musicOn ? "Turn music off" : "Turn music on");
+    const label = musicButton.querySelector(".music-label");
+    const icon = musicButton.querySelector(".music-icon");
+    if (label) label.textContent = message || (musicOn ? "Music on" : "Music off");
+    if (icon) icon.textContent = musicOn ? "♫" : "♪";
+  }
+
+  async function startBackgroundMusic() {
+    if (musicOn) return true;
+    if (musicStartPromise) return musicStartPromise;
+    const audio = getBackgroundMusic();
+    musicStartPromise = audio.play().then(() => {
+      musicOn = true;
+      updateMusicButton("Music on");
+      return true;
+    }).catch(error => {
+      musicOn = false;
+      updateMusicButton("Tap for music");
+      console.info("Autoplay was blocked; music will start after a visitor tap.", error);
+      return false;
+    }).finally(() => { musicStartPromise = null; });
+    return musicStartPromise;
+  }
+
+  function stopBackgroundMusic() {
+    if (!backgroundMusic) return;
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+    musicOn = false;
+    updateMusicButton("Music off");
+  }
+
   if (musicButton) {
-    musicButton.addEventListener("click", async () => {
-      if (!backgroundMusic) {
-        backgroundMusic = new Audio("./24_movie_instrumental.mp3");
-        backgroundMusic.loop = true;
-        backgroundMusic.preload = "none";
-      }
-      if (musicOn) {
-        backgroundMusic.pause();
-        backgroundMusic.currentTime = 0;
-        musicOn = false;
-      } else {
-        try {
-          await backgroundMusic.play();
-          musicOn = true;
-        } catch (error) {
-          musicOn = false;
-          console.warn("Wedding music could not be played.", error);
-        }
-      }
-      musicButton.setAttribute("aria-pressed", String(musicOn));
-      musicButton.setAttribute("aria-label", musicOn ? "Turn music off" : "Turn music on");
-      const label = musicButton.querySelector(".music-label");
-      const icon = musicButton.querySelector(".music-icon");
-      if (label) label.textContent = musicOn ? "Music on" : "Music off";
-      if (icon) icon.textContent = musicOn ? "♫" : "♪";
+    updateMusicButton("Starting music…");
+    // Browsers that allow autoplay start the soundtrack immediately.
+    void startBackgroundMusic();
+    musicButton.addEventListener("click", () => {
+      if (musicOn) stopBackgroundMusic();
+      else void startBackgroundMusic();
     });
+  }
+
+  // The envelope button is the first clear user gesture. Retry here when autoplay
+  // was blocked, without delaying or interrupting the original envelope animation.
+  if (openMusicInvite) {
+    openMusicInvite.addEventListener("click", () => {
+      if (!musicOn) void startBackgroundMusic();
+    }, { once: true });
   }
 
   const toggle = document.getElementById("menuToggle");

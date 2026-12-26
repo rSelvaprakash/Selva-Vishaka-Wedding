@@ -41,3 +41,22 @@ body.invitation-locked .site-header,body.invitation-locked main,body.invitation-
 .envelope-letter.invitation-letter-expanded.leaving{opacity:0}
 @media(max-width:680px){.site-header{gap:10px}.music-toggle{margin-left:auto;padding:8px 10px;font-size:8px}.envelope-art{width:min(420px,84vw)}.envelope-copy h2{font-size:clamp(32px,8vw,40px)}}
 @media(prefers-reduced-motion:reduce){.envelope-screen,.envelope-copy,.envelope-letter,.letter-preview,.envelope-flap{transition-duration:.01ms!important;animation-duration:.01ms!important}.music-icon{animation:none!important}}
+
+
+/* Couple's photo timeline */
+.journey-section{padding-top:clamp(76px,10vw,132px);padding-bottom:clamp(76px,10vw,132px)}
+.journey-heading{align-items:end;margin-bottom:42px}
+.journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px)}
+.journey-card{min-width:0;display:flex;flex-direction:column}
+.journey-photo{position:relative;overflow:hidden;aspect-ratio:4/5;background:#e9e2d5}
+.journey-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.journey-card:hover .journey-photo img{transform:scale(1.035)}
+.journey-index{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(23,37,31,.65);color:#fff8eb;font:500 11px var(--sans);backdrop-filter:blur(8px)}
+.journey-caption{padding:19px 2px 8px}
+.journey-tag{color:#a58a63;font:600 9px var(--sans);letter-spacing:1.8px}
+.journey-caption h3{margin:8px 0 7px;color:var(--forest);font:500 clamp(23px,3vw,34px)/1.08 var(--serif)}
+.journey-caption p{max-width:440px;margin:0;color:#777165;font:400 13px/1.7 var(--sans)}
+.journey-ending{margin:48px 0 0;text-align:center;color:#777165;font:italic clamp(18px,3vw,25px) var(--serif)}
+.journey-ending em{color:var(--forest)}
+@media(min-width:900px){.journey-card-featured{grid-column:1}.journey-card:nth-child(2){margin-top:72px}.journey-card:nth-child(3){margin-top:-40px}.journey-card-last{margin-top:32px}}
+@media(max-width:680px){.journey-grid{grid-template-columns:1fr;gap:30px}.journey-photo{aspect-ratio:4/4.6}.journey-card-featured,.journey-card:nth-child(2),.journey-card:nth-child(3),.journey-card-last{margin:0}.journey-heading{gap:14px}.journey-caption{padding-top:14px}.journey-ending{margin-top:34px}}

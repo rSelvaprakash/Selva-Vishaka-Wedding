@@ -45,11 +45,18 @@
     document.querySelectorAll(".site-header, main, footer").forEach(section => { section.inert = true; });
     openInvite.focus({ preventScroll: true });
     function revealInvitation() {
+      // Cross-fade the expanded paper into the page instead of exposing the page abruptly.
       document.body.classList.remove("invitation-locked");
+      document.body.classList.add("invitation-revealing");
       document.querySelectorAll(".site-header, main, footer").forEach(section => { section.inert = false; });
       envelopeScreen.setAttribute("aria-hidden", "true");
       envelopeScreen.inert = true;
       envelopeScreen.classList.add("opened");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => document.body.classList.add("invitation-revealed"));
+      });
+      window.setTimeout(() => document.body.classList.remove("invitation-revealing"), 1500);
+      invitationHeading?.setAttribute("tabindex", "-1");
       invitationHeading?.focus({ preventScroll: true });
     }
     function expandInvitationLetter() {

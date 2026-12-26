@@ -4,6 +4,7 @@
   const countdown = document.getElementById("countdown");
   const units = ["days", "hours", "minutes", "seconds"];
   const pad = value => String(value).padStart(2, "0");
+  let countdownTimer;
   function updateCountdown() {
     if (!countdown) return;
     const remaining = Math.max(0, weddingDate - Date.now());
@@ -20,7 +21,7 @@
     if (remaining === 0) window.clearInterval(countdownTimer);
   }
   updateCountdown();
-  const countdownTimer = window.setInterval(updateCountdown, 1000);
+  countdownTimer = window.setInterval(updateCountdown, 1000);
 
   const share = document.getElementById("whatsappShare");
   if (share) {

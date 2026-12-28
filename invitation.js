@@ -1,10 +1,3 @@
-/* Fill these values after creating your Supabase project. Never put a service_role key here. */
-window.WEDDING_CONFIG = {
-  SUPABASE_URL: "https://luulcyiscddtpmsgdkhv.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_L_0tsPQpfQH3I9LmmprE5g_vd8gDxXC",
-  GOOGLE_APPS_SCRIPT_URL: "PASTE_YOUR_DEPLOYED_APPS_SCRIPT_WEB_APP_URL_HERE"
-};
-
 /* Responsive alignment and music startup for the public invitation. */
 (() => {
   const styles = `
@@ -27,7 +20,7 @@ window.WEDDING_CONFIG = {
     .section { scroll-margin-top: 76px; }
     .couple-names { flex-wrap: wrap; }
     .couple-names > div:not(.amp) { min-width: 0; }
-    .detail-card, .rsvp-form, .wish-form, .photo-grid { width: min(100%, 100%); }
+    .detail-card, .photo-grid { width: min(100%, 100%); }
     .venue-section { background: #f9f5ee; }
     .venue-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: clamp(24px, 5vw, 56px); max-width: 1000px; margin: 38px auto 0; text-align: left; }
     .venue-map { min-height: 360px; overflow: hidden; border: 1px solid #d9c6a9; background: #eee3d4; }
@@ -76,7 +69,6 @@ window.WEDDING_CONFIG = {
     .envelope-screen.opened .envelope-art { visibility: hidden; }
     .gold-btn:focus-visible { outline: 2px solid #b78d59; outline-offset: 4px; }
     @keyframes envelope-lift { 45% { transform: translateY(-8px) scale(1.025); } 100% { transform: translateY(0) scale(1); } }
-    .rsvp-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 700px) {
       .topbar { min-height: 60px; padding: 8px 14px; flex-wrap: wrap; justify-content: space-between; }
@@ -94,8 +86,6 @@ window.WEDDING_CONFIG = {
       .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .photo-grid .photo.tall { grid-row: auto; }
       .photo, .photo.tall { height: clamp(190px, 58vw, 280px); }
-      .rsvp-form { grid-template-columns: minmax(0, 1fr); }
-      .rsvp-form .full { grid-column: auto; }
       .section { padding: 68px 18px; }
       .venue-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .venue-map, .venue-map iframe { min-height: 300px; }
@@ -131,7 +121,7 @@ window.WEDDING_CONFIG = {
     if (groomName) groomName.innerHTML = 'R. Selva Prakash <span class="degree">MCA</span>';
     const groomDetails = document.querySelectorAll('#story .couple-names > div:not(.amp) span:not(.degree)');
     if (groomDetails[0]) groomDetails[0].textContent = 'Team Lead';
-    if (groomDetails[1]) groomDetails[1].textContent = 'Sandy Berhad, Malaysia';
+    if (groomDetails[1]) groomDetails[1].textContent = 'Sancy Berhad, Malaysia';
     const brideName = document.querySelector('#story .couple-names > div:last-child strong');
     if (brideName) brideName.innerHTML = 'R. Vishaka Priyadharshini <span class="degree">MSc CS</span>';
     const brideDetails = document.querySelectorAll('#story .couple-names > div:last-child span:not(.degree)');

@@ -1,11 +1,14 @@
-# Selvaprakash & Vishaka Priyadharshini — Wedding Invitation
+# Selva & Vishaka — Wedding Invitation
 
-A mobile-first, static wedding invitation. Open the envelope to see the event details, countdown, venue directions, calendar link, and WhatsApp sharing option.
+Frontend-only wedding invitation. No guest forms, database, admin dashboard or external form service.
 
-## Local preview
+- Original navigation, couple details, footer and music control.
+- Selected editorial sections: hero, photo journey, personal gallery, countdown, celebration cards, venue, envelope animation.
+- Wedding: Wednesday, 20 January 2027, 9:15–10:15 AM IST.
+- Reception & engagement: Tuesday, 19 January 2027 (7:30 PM onwards, as in the design branch).
+- Venue: Akilandeshwari Thirumana Mahal (Kalai Mahal A/C), Manapparai.
+- Canonical site: https://www.selvawedsvishaka.com/
 
-Run `python -m http.server 8000` from the repository root and open `http://localhost:8000`.
+Run `python -m http.server 8000` at the repository root for a local preview. No application build step or database is required.
 
-## Deployment
-
-Serve the repository root as a static website. The invitation works without a database, form service, or build step.
+Run `npm test` for static regression checks. Verify the preview on desktop and mobile before production deployment. Existing Vercel Analytics and Speed Insights remain in place.

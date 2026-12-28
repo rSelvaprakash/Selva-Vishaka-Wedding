@@ -13,10 +13,12 @@ test('original couple details, music control and retained navigation',()=>{
   assert.doesNotMatch(html,/Sandy Berhad|class="site-header"|id="menuToggle"/);
 });
 test('selected sections exist with expected personal assets',()=>{
-  for(const id of ['home','journey','gallery','countdown','celebration','venue','envelopeScreen']) assert.match(html,new RegExp('id="'+id+'"'));
+  for(const id of ['home','journey','countdown','celebration','venue','envelopeScreen']) assert.match(html,new RegExp('id="'+id+'"'));
   const images=[...html.matchAll(/src="(images\/[^"]+)"/g)].map(m=>m[1]);
-  assert.equal(images.length,8);
-  assert.equal(new Set(images).size,6);
+  assert.equal(images.length,3);
+  assert.equal(new Set(images).size,3);
+  assert.doesNotMatch(html,/id="gallery"|href="#gallery"|memory-gallery/);
+  assert.doesNotMatch(css,/\.memory-gallery|\.memory-photo|\.gallery-heading/);
   for(const image of images)assert.ok(fs.existsSync(image),image);
 });
 test('all fragment links target existing unique IDs',()=>{

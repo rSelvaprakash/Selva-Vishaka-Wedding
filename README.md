@@ -3,7 +3,7 @@
 Frontend-only wedding invitation. No guest forms, database, admin dashboard or external form service.
 
 - Original navigation, couple details, footer and music control.
-- Selected editorial sections: hero, photo journey, personal gallery, countdown, celebration cards, venue, envelope animation.
+- Selected editorial sections: hero, photo journey, countdown, celebration cards, venue, envelope animation.
 - Wedding: Wednesday, 20 January 2027, 9:15–10:15 AM IST.
 - Reception & engagement: Tuesday, 19 January 2027 (7:30 PM onwards, as in the design branch).
 - Venue: Akilandeshwari Thirumana Mahal (Kalai Mahal A/C), Manapparai.

@@ -1,8 +1,4 @@
 const $=s=>document.querySelector(s);
-const cfg=window.WEDDING_CONFIG||{};
-const configured=()=>cfg.SUPABASE_URL?.startsWith('https://')&&!cfg.SUPABASE_URL.includes('YOUR-PROJECT')&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes('YOUR_');
-let db=null;
-if(configured()&&window.supabase?.createClient) db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const weddingDate=new Date('2027-01-20T09:15:00+05:30');
 function tick(){let ms=Math.max(0,weddingDate-Date.now()),d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;$('#countdown').innerHTML=`<div><b>${d}</b><span>DAYS</span></div><i>:</i><div><b>${h}</b><span>HOURS</span></div><i>:</i><div><b>${m}</b><span>MINUTES</span></div><i>:</i><div><b>${s}</b><span>SECONDS</span></div>`}tick();setInterval(tick,1000);
 const whatsappShare=$('#whatsappShare');
@@ -99,6 +95,3 @@ function music(start){
   });
 }
 musicButton.addEventListener('click',()=>music(!musicOn));
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))}
-function makeId(){if(window.crypto&&typeof window.crypto.randomUUID==='function')return 'SV-'+window.crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase();const bytes=new Uint8Array(5);if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return 'SV-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
-function sheetSend(kind,payload){if(!cfg.GOOGLE_APPS_SCRIPT_URL||cfg.GOOGLE_APPS_SCRIPT_URL.includes('PASTE_'))return;try{const frame=document.createElement('iframe');frame.name='sheet_sink_'+Date.now();frame.hidden=true;document.body.appendChild(frame);const form=document.createElement('form');form.method='POST';form.action=cfg.GOOGLE_APPS_SCRIPT_URL;form.target=frame.name;form.style.display='none';const input=document.createElement('input');input.name='payload';input.value=JSON.stringify({kind,...payload});form.appendChild(input);document.body.appendChild(form);form.submit();setTimeout(()=>{form.remove();frame.remove()},1000)}catch(e){console.warn('Google Sheets sync failed',e)}}

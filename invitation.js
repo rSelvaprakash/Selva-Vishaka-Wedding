@@ -121,7 +121,7 @@
     if (groomName) groomName.innerHTML = 'R. Selva Prakash <span class="degree">MCA</span>';
     const groomDetails = document.querySelectorAll('#story .couple-names > div:not(.amp) span:not(.degree)');
     if (groomDetails[0]) groomDetails[0].textContent = 'Team Lead';
-    if (groomDetails[1]) groomDetails[1].textContent = 'Sandy Berhad, Malaysia';
+    if (groomDetails[1]) groomDetails[1].textContent = 'Sancy Berhad, Malaysia';
     const brideName = document.querySelector('#story .couple-names > div:last-child strong');
     if (brideName) brideName.innerHTML = 'R. Vishaka Priyadharshini <span class="degree">MSc CS</span>';
     const brideDetails = document.querySelectorAll('#story .couple-names > div:last-child span:not(.degree)');

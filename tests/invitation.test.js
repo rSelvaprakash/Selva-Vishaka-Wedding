@@ -4,19 +4,23 @@ const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
 const app=fs.readFileSync('app.js','utf8');
 const css=fs.readFileSync('styles.css','utf8');
-test('original couple details, music control and retained navigation',()=>{
+test('employers and qualifications without job titles, music control and navigation',()=>{
   assert.match(html,/Sancy Berhad, Malaysia/);
-  assert.match(html,/Team Lead/);
+  assert.doesNotMatch(html,/Team Lead|Software Engineer/i);
+  assert.match(html,/<span class="degree">MCA<\/span>/);
+  assert.match(html,/<span class="degree">MSc CS<\/span>/);
   assert.match(html,/Tata Consultancy Services, Chennai/);
   assert.match(html,/class="topbar"/);
   assert.match(html,/class="music-btn"/);
   assert.doesNotMatch(html,/Sandy Berhad|class="site-header"|id="menuToggle"/);
 });
-test('selected sections exist with expected personal assets',()=>{
+test('journey keeps all three captions without personal photos and the venue photo remains',()=>{
   for(const id of ['home','journey','countdown','celebration','venue','envelopeScreen']) assert.match(html,new RegExp('id="'+id+'"'));
   const images=[...html.matchAll(/src="(images\/[^"]+)"/g)].map(m=>m[1]);
-  assert.equal(images.length,4);
-  assert.equal(new Set(images).size,4);
+  assert.deepEqual(images,['images/wedding-venue.jpg']);
+  const journey=html.match(/<section[^>]*id="journey"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(journey,/<img\b|journey-photo/);
+  assert.equal((journey.match(/class="journey-caption"/g)||[]).length,3);
   assert.match(html,/<div class="venue-photo">\s*<img src="images\/wedding-venue\.jpg"/);
   assert.doesNotMatch(html,/VENUE INSPIRATION|photo-1519167758481-83f550bb49b3/);
   assert.doesNotMatch(html,/id="gallery"|href="#gallery"|memory-gallery/);

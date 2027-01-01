@@ -14,13 +14,25 @@ test('employers and qualifications without job titles, music control and navigat
   assert.match(html,/class="music-btn"/);
   assert.doesNotMatch(html,/Sandy Berhad|class="site-header"|id="menuToggle"/);
 });
-test('journey keeps all three captions without personal photos and the venue photo remains',()=>{
+test('Our Journey links to the two voices and their shared invitation in plain HTML',()=>{
+  assert.match(html,/href="#journey">Our Journey<\/a>/);
+  const journey=html.match(/<section[^>]*id="journey"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const voices=[...journey.matchAll(/<figcaption>([^<]+)<\/figcaption>\s*<blockquote>([^<]+)<\/blockquote>/g)];
+  assert.deepEqual(voices.map(([,name,quote])=>[name,quote]),[
+    ['Selva','“I thought it was just another day at the office.”'],
+    ['Vishaka','“I thought I was just there for an interview.”']
+  ]);
+  const story=journey.replace(/<[^>]*>/g,'').replace(/\s+/g,' ');
+  assert.match(story,/One day, two stories\./);
+  assert.match(story,/We became colleagues, then friends, then fell in love\./);
+  assert.match(story,/Somewhere along the way, ‘See you tomorrow’ turned into ‘How about forever\?’/);
+  assert.match(story,/Her invitation was for an interview\. Yours is for our wedding\./);
+  assert.doesNotMatch(journey,/<img\b|journey-photo|journey-caption|job changes/i);
+});
+test('the venue photo remains without personal photos or a gallery',()=>{
   for(const id of ['home','journey','countdown','celebration','venue','envelopeScreen']) assert.match(html,new RegExp('id="'+id+'"'));
   const images=[...html.matchAll(/src="(images\/[^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(images,['images/wedding-venue.jpg']);
-  const journey=html.match(/<section[^>]*id="journey"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.doesNotMatch(journey,/<img\b|journey-photo/);
-  assert.equal((journey.match(/class="journey-caption"/g)||[]).length,3);
   assert.match(html,/<div class="venue-photo">\s*<img src="images\/wedding-venue\.jpg"/);
   assert.doesNotMatch(html,/VENUE INSPIRATION|photo-1519167758481-83f550bb49b3/);
   assert.doesNotMatch(html,/id="gallery"|href="#gallery"|memory-gallery/);

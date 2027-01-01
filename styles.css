@@ -239,34 +239,56 @@ body.invitation-locked header.topbar, body.invitation-locked main, body.invitati
 @media(prefers-reduced-motion:reduce) {
 .envelope-screen, .envelope-copy, .envelope-letter, .letter-preview, .envelope-flap{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
-.journey-section{padding-top:clamp(76px,10vw,132px);padding-bottom:clamp(76px,10vw,132px)}
-.journey-heading{align-items:end;margin-bottom:42px}
-.journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px)}
-.journey-card{min-width:0;display:flex;flex-direction:column}
-.journey-photo{position:relative;overflow:hidden;aspect-ratio:4/5;background:#e9e2d5}
-.journey-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.journey-card:hover .journey-photo img{transform:scale(1.035)}
-.journey-index{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(23,37,31,.65);color:#fff8eb;font:500 11px var(--sans);backdrop-filter:blur(8px)}
-.journey-caption{padding:19px 2px 8px}
-.journey-tag{color:#a58a63;font:600 9px var(--sans);letter-spacing:1.8px}
-.journey-caption h3{margin:8px 0 7px;color:var(--forest);font:500 clamp(23px,3vw,34px)/1.08 var(--serif)}
-.journey-caption p{max-width:440px;margin:0;color:#777165;font:400 13px/1.7 var(--sans)}
-.journey-ending{margin:48px 0 0;text-align:center;color:#777165;font:italic clamp(18px,3vw,25px) var(--serif)}
-.journey-ending em{color:var(--forest)}
-@media(min-width:900px) {
-.journey-card-featured{grid-column:1}
-.journey-card:nth-child(2){margin-top:72px}
-.journey-card:nth-child(3){margin-top:-40px}
-.journey-card-last{margin-top:32px}
+
+/* Our Journey — two voices, followed by the couple's shared story. */
+.journey-section {
+  --journey-gold:#875829;
+  --journey-line:#c7a575;
+  padding:clamp(30px,6vw,46px) clamp(20px,6vw,48px);
+  background:linear-gradient(160deg,#fffbf4,#f7f0e6);
+  text-align:center;
+  text-wrap:balance;
 }
-@media(max-width:680px) {
-.journey-grid{grid-template-columns:1fr;gap:30px}
-.journey-photo{aspect-ratio:4/4.6}
-.journey-card-featured, .journey-card:nth-child(2), .journey-card:nth-child(3), .journey-card-last{margin:0}
-.journey-heading{gap:14px}
-.journey-caption{padding-top:14px}
-.journey-ending{margin-top:34px}
+.journey-section :where(p,h2,figure,blockquote){margin:0}
+.journey-label, .journey-voices figcaption {
+  color:var(--journey-gold);
+  font:600 11px/1.45 var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.21em;
 }
+.journey-label{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:13px}
+.journey-label::before, .journey-label::after{content:"";width:clamp(26px,7vw,54px);height:1px;background:var(--journey-line)}
+.journey-section h2{font:500 clamp(32px,7.3vw,50px)/1.06 var(--serif);letter-spacing:-.033em}
+.journey-section em{color:var(--journey-gold)}
+.journey-voices {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);
+  align-items:center;
+  max-width:554px;
+  margin:30px auto 26px;
+}
+.journey-voices blockquote{margin-top:7px;font:italic 500 clamp(22px,3.9vw,26px)/1.15 var(--serif);letter-spacing:-.015em}
+.journey-voices > span{display:grid;justify-items:center;gap:7px;color:var(--journey-line);font:italic 400 45px/1 var(--serif)}
+.journey-voices > span::before, .journey-voices > span::after{content:"";width:1px;height:24px;background:currentColor}
+.journey-story{max-width:410px;margin-inline:auto;color:#624b3e;font:400 clamp(14px,2.3vw,15.5px)/1.6 var(--sans)}
+.journey-story + .journey-story{margin-top:6px}
+.journey-story span{white-space:nowrap}
+.journey-rings{display:flex;justify-content:center;margin:20px auto 16px}
+.journey-rings::before, .journey-rings::after{content:"";width:20px;height:20px;border:1.4px solid var(--journey-line);border-radius:50%}
+.journey-rings::after{margin-left:-7px;border-color:var(--journey-gold)}
+.journey-ending{font:500 clamp(18px,5.6vw,28px)/1.22 var(--serif);letter-spacing:-.018em}
+.journey-ending em{display:block;margin-top:4px;font:italic 600 clamp(24px,7.4vw,38px)/1.1 var(--serif);letter-spacing:-.028em}
+@media(max-width:540px) {
+  .journey-section h2{font-size:clamp(31px,8.7vw,40px)}
+  .journey-voices{grid-template-columns:1fr;max-width:360px;margin:23px auto 20px}
+  .journey-voices figure{max-width:87%;text-align:left}
+  .journey-voices figure:last-child{justify-self:end;text-align:right}
+  .journey-voices blockquote{margin-top:4px;font-size:clamp(20px,5.8vw,23px)}
+  .journey-voices > span{display:flex;align-items:center;justify-content:center;gap:9px;font-size:27px;margin-block:2px}
+  .journey-voices > span::before, .journey-voices > span::after{height:1px;width:27px}
+  .journey-rings{margin:17px auto 12px}
+}
+
 body.invitation-locked header.topbar, body.invitation-locked main, body.invitation-locked footer{opacity: 0;
   visibility: hidden;}
 body.invitation-revealing header.topbar, body.invitation-revealing main, body.invitation-revealing footer{opacity: 0;
@@ -288,7 +310,6 @@ body.invitation-revealed header.topbar, body.invitation-revealed main, body.invi
 .envelope-screen, .envelope-screen *, .envelope-letter.invitation-letter-expanded{transition-duration: .01ms !important;
     animation-duration: .01ms !important;}
 }
-.journey-card-featured .journey-photo{aspect-ratio:7/4}
 
 /* Integration: the selected sections use their own visual theme while the
    original header, couple details and footer retain their existing look. */
